@@ -22,9 +22,10 @@ data/raw/
   or/   correct/  missing_wire/  missing_led/  missing_resistor/  incorrect_wire/
 ```
 
-File names carry the **layout** and **session**: `and_L2_s03_missing_led_04.jpg`.
-A session is one sitting with one physical assembly, lighting and background. All photos from a
-session stay in the same split, so near-identical photos never appear in both train and test.
+File names: `{gate}_L{build}_{class}_{view}.jpg`, e.g. `and_L5_incorrect_wire_left.jpg`
+(views: `left`, `top`, `front`, `back`). All photos of one build stay in the same split, so
+near-identical views never appear in both train and test. If a build is photographed again in a
+second sitting, add a session: `and_L5_s02_incorrect_wire_left.jpg`.
 
 ## Pipeline
 

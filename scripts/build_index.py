@@ -12,8 +12,10 @@ Expected layout (gate folder, then class folder):
       or/
         correct/ ...
 
-Layout (L<n>) and session (s<n>) are read from the file name. They decide which
-photos must stay together in the same split, so please include them.
+Layout (L<n>) is read from the file name, e.g. and_L5_incorrect_wire_left.jpg.
+All photos of one build stay together in the same split. If you photograph the same
+build again in another sitting, add a session too (and_L5_s02_correct_left.jpg) so
+the two shoots are treated as separate groups.
 """
 import argparse
 import re
@@ -51,7 +53,9 @@ def main():
         lm, sm = LAYOUT_RE.search(stem), SESSION_RE.search(stem)
         layout = f"L{int(lm.group(1))}" if lm else "L?"
         session = f"s{int(sm.group(1)):02d}" if sm else None
-        if session is None:
+        if session is None and lm:
+            group = f"{gate}_{layout}"  # one photo shoot per build: the build is the group
+        elif session is None:
             no_group.append(str(rel))
             group = f"{gate}_{layout}_{stem}"  # fallback: photo is its own group
         else:
