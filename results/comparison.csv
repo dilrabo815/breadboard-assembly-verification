@@ -1,0 +1,4 @@
+experiment,photo accuracy,photo macro-F1,assembly accuracy (4 views),faulty accepted as correct,F1 correct,F1 missing_wire,F1 missing_led,F1 missing_resistor,F1 incorrect_wire
+A_full_photo,0.340 ± 0.086,0.337,0.460 ± 0.230,21.2%,0.32,0.5,0.27,0.33,0.26
+B_cropped,0.480 ± 0.065,0.45,0.540 ± 0.114,3.1%,0.12,0.51,0.88,0.33,0.41
+C_cropped_reference,0.475 ± 0.047,0.411,0.540 ± 0.089,0.6%,0.0,0.67,0.75,0.31,0.33

@@ -1,0 +1,11 @@
+gate,label,L1,L2,L3,L4,L5
+and,correct,4,4,4,4,4
+and,incorrect_wire,4,4,4,4,4
+and,missing_led,4,4,4,4,4
+and,missing_resistor,4,4,4,4,4
+and,missing_wire,4,4,4,4,4
+or,correct,4,4,4,4,4
+or,incorrect_wire,4,4,4,4,4
+or,missing_led,4,4,4,4,4
+or,missing_resistor,4,4,4,4,4
+or,missing_wire,4,4,4,4,4

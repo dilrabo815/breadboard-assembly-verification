@@ -1,0 +1,19 @@
+{
+  "n_images": 200,
+  "n_build_families": 5,
+  "n_gate_builds": 10,
+  "class_counts": {
+    "correct": 40,
+    "incorrect_wire": 40,
+    "missing_led": 40,
+    "missing_resistor": 40,
+    "missing_wire": 40
+  },
+  "gate_counts": {
+    "and": 100,
+    "or": 100
+  },
+  "family_map": {},
+  "removed_exact_duplicates": 0,
+  "grouping": "build family shared across gates; repeat sessions kept together; exact flip families merged"
+}

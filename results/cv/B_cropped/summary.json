@@ -1,0 +1,134 @@
+{
+  "experiment": "B_cropped",
+  "input": "crop",
+  "reference": false,
+  "folds": 5,
+  "photo": {
+    "n": 200,
+    "accuracy": 0.48,
+    "macro_f1": 0.45009515388108523,
+    "false_accept_rate": 0.03125,
+    "per_class_f1": {
+      "correct": 0.125,
+      "missing_wire": 0.5063291139240507,
+      "missing_led": 0.8809523809523809,
+      "missing_resistor": 0.3283582089552239,
+      "incorrect_wire": 0.4098360655737705
+    },
+    "confusion": [
+      [
+        3,
+        7,
+        0,
+        6,
+        24
+      ],
+      [
+        2,
+        20,
+        0,
+        6,
+        12
+      ],
+      [
+        0,
+        1,
+        37,
+        0,
+        2
+      ],
+      [
+        0,
+        6,
+        4,
+        11,
+        19
+      ],
+      [
+        3,
+        5,
+        3,
+        4,
+        25
+      ]
+    ]
+  },
+  "assembly": {
+    "n": 50,
+    "accuracy": 0.54,
+    "macro_f1": 0.49714285714285716,
+    "false_accept_rate": 0.025,
+    "per_class_f1": {
+      "correct": 0.16666666666666666,
+      "missing_wire": 0.6,
+      "missing_led": 0.9523809523809523,
+      "missing_resistor": 0.26666666666666666,
+      "incorrect_wire": 0.5
+    },
+    "confusion": [
+      [
+        1,
+        2,
+        0,
+        1,
+        6
+      ],
+      [
+        1,
+        6,
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        10,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        2,
+        6
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        8
+      ]
+    ]
+  },
+  "fold_photo_acc_mean": 0.4800000000000001,
+  "fold_photo_acc_std": 0.06471089552772395,
+  "fold_assembly_acc_mean": 0.54,
+  "fold_assembly_acc_std": 0.11401754250991378,
+  "accuracy_by_gate": {
+    "and": 0.5,
+    "or": 0.46
+  },
+  "accuracy_by_view": {
+    "back": 0.48,
+    "front": 0.48,
+    "left": 0.44,
+    "top": 0.52
+  },
+  "config": {
+    "image_size": 448,
+    "batch_size": 16,
+    "epochs": 30,
+    "patience": 8,
+    "lr_head": 0.001,
+    "lr_backbone": 0.0001,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.1,
+    "seed": 42,
+    "workers": 2,
+    "pretrained": true,
+    "verbose": false
+  }
+}
