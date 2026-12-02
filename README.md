@@ -37,6 +37,11 @@ python scripts/make_splits.py                 # grouped train/val/test (~70/15/1
 python scripts/augment_offline.py --copies 5  # optional: augmented copies of TRAIN images only
 python -m src.train --index data/index_aug.csv --arch resnet18 --out runs/resnet18
 python -m src.evaluate --ckpt runs/resnet18/best.pt --split test
+python -m src.gradcam --ckpt runs/resnet18/best.pt --split test     # heatmaps
+
+# 5-fold cross-validation by build (each build tested once; mean ± std)
+python -m src.cross_validate --folds 5 --arch resnet18 --out runs/cv_resnet18
+python -m src.cross_validate --folds 5 --arch resnet18 --no-augment --out runs/cv_noaug   # ablation
 ```
 
 On Colab, use `notebooks/colab_train.ipynb`.
@@ -51,6 +56,14 @@ On Colab, use `notebooks/colab_train.ipynb`.
 - Dropout, weight decay, label smoothing, class-weighted loss.
 - Early stopping on validation macro-F1; the best checkpoint is kept.
 
+### Evaluation
+- **Cross-validation by build**: with ~10 builds a single test split holds only ~2 builds, so
+  results are reported as mean ± std over 5 folds, each testing on different builds.
+- **Grad-CAM** shows which image regions drove each prediction, to check the model looks at the
+  components rather than the background.
+- **Ablations**: with vs. without augmentation, ResNet-18 vs. EfficientNet-B0.
+
 ### Outputs (`runs/<name>/`)
 `best.pt`, `history.csv`, `curves.png`, and for val and test: `*_metrics.json` (accuracy, macro-F1,
-per-class scores, accuracy by gate and by layout), `*_confusion.png`, `*_predictions.csv`.
+per-class scores, accuracy by gate and by layout), `*_confusion.png`, `*_predictions.csv`,
+`gradcam_<split>/`. Cross-validation adds `cv_summary.json`, `cv_folds.csv`, `cv_confusion.png`.

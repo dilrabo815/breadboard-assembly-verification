@@ -93,7 +93,7 @@ def plot_history(hist, path):
     plt.close(fig)
 
 
-def main():
+def build_parser():
     ap = argparse.ArgumentParser()
     ap.add_argument("--index", default="data/index.csv")
     ap.add_argument("--arch", default="resnet18", choices=list(ARCHS))
@@ -110,15 +110,21 @@ def main():
     ap.add_argument("--no-pretrained", action="store_true")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--out", default="runs/exp")
-    args = ap.parse_args()
+    ap.add_argument("--no-augment", action="store_true",
+                    help="baseline: train without augmentation (for comparison in the report)")
+    return ap
 
+
+def run(args):
+    """Train, keep the best checkpoint, evaluate on val and test. Returns the test metrics."""
     seed_everything(args.seed)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "config.json").write_text(json.dumps(vars(args), indent=2))
 
-    train_ds = BreadboardDataset(args.index, "train", train_transform(args.img_size))
+    tf = eval_transform(args.img_size) if args.no_augment else train_transform(args.img_size)
+    train_ds = BreadboardDataset(args.index, "train", tf, include_augmented=not args.no_augment)
     val_ds = BreadboardDataset(args.index, "val", eval_transform(args.img_size), include_augmented=False)
     print(f"device={device}  train={len(train_ds)}  val={len(val_ds)}")
     if len(train_ds) == 0 or len(val_ds) == 0:
@@ -184,8 +190,12 @@ def main():
         print(f"Note: train F1 is {gap:.2f} above val F1 at the best epoch, a sign of overfitting. "
               "More sessions/layouts help more than more epochs.")
 
-    for split in ["val", "test"]:
-        evaluate.run(out / "best.pt", args.index, split, args.batch_size, args.num_workers)
+    evaluate.run(out / "best.pt", args.index, "val", args.batch_size, args.num_workers)
+    return evaluate.run(out / "best.pt", args.index, "test", args.batch_size, args.num_workers)
+
+
+def main():
+    run(build_parser().parse_args())
 
 
 if __name__ == "__main__":
