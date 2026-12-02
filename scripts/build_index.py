@@ -65,7 +65,10 @@ def main():
 
     df = pd.DataFrame(rows)
     if df.empty:
-        sys.exit(f"No labeled images found under {root}. See the docstring for the expected layout.")
+        found = sorted(str(p.relative_to(root)) for p in root.rglob("*"))[:20] if root.exists() else []
+        sys.exit(f"No labeled images found under {root}.\n"
+                 f"Expected folders like and/correct/ and or/missing_led/ (any depth).\n"
+                 f"What is there: {found if found else 'nothing (folder missing or empty)'}")
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(args.out, index=False)
 

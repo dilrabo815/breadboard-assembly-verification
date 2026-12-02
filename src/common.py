@@ -40,12 +40,9 @@ def normalize_label(name: str) -> str | None:
 
 
 def normalize_gate(name: str) -> str | None:
-    key = name.strip().lower()
-    if key.startswith("and"):
-        return "and"
-    if key.startswith("or"):
-        return "or"
-    return None
+    # "and", "AND gate", "or_gate", "OR-photos" -> gate; but not "original" or "android"
+    m = re.match(r"^(and|or)(?:$|[\s_\-]|gate)", name.strip().lower())
+    return m.group(1) if m else None
 
 
 def load_rgb(path: str | Path) -> Image.Image:
