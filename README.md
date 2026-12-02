@@ -14,6 +14,14 @@ built with push buttons, a resistor and an LED) is assembled correctly, or which
 | `missing_resistor` | Resistor removed |
 | `incorrect_wire` | A wire end moved to a row that breaks the circuit |
 
+## Dataset
+
+**Photos (Google Drive):** https://drive.google.com/drive/folders/1GbMSFpGeKMQyi7DiocoTalAlGKKm9YCp?usp=sharing
+
+200 photos: 2 gates (AND, OR) × 5 builds (3 builds + 2 mirrored) × 5 classes × 4 views
+(left, top, front, back). The Colab notebook downloads them from this link automatically.
+To get them locally: `pip install gdown && gdown --folder "<link above>" -O data/raw`
+
 ## Data layout
 
 ```
