@@ -4,8 +4,7 @@
 
 Computer Vision Course Project · New Uzbekistan University
 
-| Student | Student ID |
-|---|---|
+
 | Mumtozmahal Salimova | **230004** |
 | Dilrabo Orziqulova | **230005** |
 
